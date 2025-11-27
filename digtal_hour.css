@@ -1,0 +1,124 @@
+        /* ======== الساعة الرقمية - تصميم أقوى ======== */
+.digital-clock {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, rgba(0,0,0,0.95), rgba(41,253,83,0.25));
+    color: var(--primary);
+    padding: 18px 30px;
+    border-radius: 20px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-align: center;
+    z-index: 2500;
+    box-shadow: 0 0 35px rgba(41,253,83,0.8),
+                0 0 60px rgba(41,253,83,0.4),
+                inset 0 0 20px rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border: 3px solid rgba(41,253,83,0.6);
+    animation: clockGlow 1.5s infinite alternate;
+    transition: all 0.3s ease;
+}
+
+.digital-clock:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 45px rgba(41,253,83,1),
+                0 0 80px rgba(41,253,83,0.6);
+}
+
+.digital-clock .time {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.digital-clock .time span {
+    text-shadow: 0 0 15px var(--primary),
+                 0 0 30px var(--primary),
+                 0 0 45px var(--primary);
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.digital-clock .date {
+    font-size: 1rem;
+    margin-top: 8px;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+@keyframes clockGlow {
+    0% {
+        box-shadow: 0 0 35px rgba(41,253,83,0.8),
+                    0 0 60px rgba(41,253,83,0.4),
+                    inset 0 0 20px rgba(255,255,255,0.15);
+    }
+    100% {
+        box-shadow: 0 0 45px rgba(41,253,83,1),
+                    0 0 80px rgba(41,253,83,0.6),
+                    0 0 100px rgba(41,253,83,0.3),
+                    inset 0 0 25px rgba(255,255,255,0.2);
+    }
+}
+
+@media (max-width: 480px) {
+    .navigation {
+        top: 120px;
+        height: 70px;
+    }
+    
+    .navigation ul {
+        gap: 10px;
+    }
+    
+    .navigation ul li {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .digital-clock {
+        top: 70px;
+        font-size: 0.9rem;
+        padding: 8px 14px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .header {
+        margin-top: 60px;
+    }
+    
+    .main-sections {
+        margin-top: 180px;
+    }
+}
+
+/* تأثيرات إضافية للقوة */
+.power-glow {
+    animation: powerPulse 2s infinite alternate;
+}
+
+@keyframes powerPulse {
+    0% {
+        filter: brightness(1) saturate(1);
+    }
+    100% {
+        filter: brightness(1.15) saturate(1.2);
+    }
+}
+
+/* تأثير الاهتزاز الخفيف */
+.vibrate:hover {
+    animation: vibrate 0.3s linear;
+}
+
+@keyframes vibrate {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}

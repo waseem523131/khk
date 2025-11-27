@@ -1,0 +1,185 @@
+/* ======== السايدبار - تصميم أقوى ======== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    background: linear-gradient(180deg, rgba(17,252,48,0.9), rgba(10,17,114,0.95));
+    color: white;
+    padding: 25px 0;
+    z-index: 2000;
+    box-shadow: 8px 0 35px rgba(0, 0, 0, 0.6);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
+}
+
+/* البروفايل في الأعلى */
+.profile-section {
+    text-align: center;
+    padding: 25px 20px;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0 0 20px 20px;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    margin: 0 auto 20px;
+    background: linear-gradient(45deg, #fff, #e6e6e6);
+    box-shadow: 0 0 30px rgba(41, 253, 83, 0.8);
+    transition: all 0.3s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(41, 253, 83, 1);
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+    text-shadow: 0 0 15px var(--primary);
+}
+
+.profile-email {
+    font-size: 1rem;
+    color: #e2ffe2;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* قائمة السايدبار */
+.sidebar-menu {
+    list-style: none;
+    padding: 0 20px;
+}
+
+.sidebar-menu li {
+    margin-bottom: 12px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-menu a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(10px) scale(1.05);
+    box-shadow: 0 0 25px rgba(41, 253, 83, 0.6);
+    border-color: rgba(41,253,83,0.5);
+}
+
+.sidebar-menu a.active {
+    background: rgba(41, 253, 83, 0.2);
+    border-right: 4px solid var(--primary);
+    box-shadow: 0 0 20px rgba(41, 253, 83, 0.4);
+}
+
+.sidebar-icon {
+    margin-right: 15px;
+    font-size: 1.4rem;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-menu a:hover .sidebar-icon {
+    transform: scale(1.2);
+}
+
+/* زر إغلاق/فتح السايدبار للجوال */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2001;
+    box-shadow: 0 0 25px rgba(41, 253, 83, 0.8);
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.sidebar-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(41, 253, 83, 1);
+}
+
+@media (max-width: 480px) {
+    .navigation {
+        top: 120px;
+        height: 70px;
+    }
+    
+    .navigation ul {
+        gap: 10px;
+    }
+    
+    .navigation ul li {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .digital-clock {
+        top: 70px;
+        font-size: 0.9rem;
+        padding: 8px 14px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .header {
+        margin-top: 60px;
+    }
+    
+    .main-sections {
+        margin-top: 180px;
+    }
+}
+
+/* تأثيرات إضافية للقوة */
+.power-glow {
+    animation: powerPulse 2s infinite alternate;
+}
+
+@keyframes powerPulse {
+    0% {
+        filter: brightness(1) saturate(1);
+    }
+    100% {
+        filter: brightness(1.15) saturate(1.2);
+    }
+}
+
+/* تأثير الاهتزاز الخفيف */
+.vibrate:hover {
+    animation: vibrate 0.3s linear;
+}
+
+@keyframes vibrate {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}

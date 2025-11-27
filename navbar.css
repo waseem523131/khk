@@ -1,0 +1,251 @@
+/* ======== شريط التنقل - أطول ومسافات أكبر ======== */
+.navigation {
+    position: fixed;
+    top: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 850px; /* زيادة الطول */
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    border-radius: 25px; /* زوايا أكثر استدارة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35),
+                0 0 30px rgba(41,253,83,0.4);
+    z-index: 1000;
+    padding: 15px; /* زيادة padding */
+    backdrop-filter: blur(15px);
+    border: 3px solid rgba(255,255,255,0.9);
+    height: 95px; /* زيادة الارتفاع */
+}
+
+.navigation ul {
+    display: flex;
+    position: relative;
+    gap: 25px; /* زيادة كبيرة في المسافات بين الأيقونات */
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.navigation ul li {
+    list-style: none;
+    width: 85px; /* زيادة حجم العناصر */
+    height: 85px;
+    z-index: 2;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.navigation ul li a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-decoration: none;
+    color: #222327;
+    font-weight: 700; /* خط أكثر سماكة */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 20px; /* زوايا أكثر استدارة */
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.navigation ul li a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(41,253,83,0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.navigation ul li a:hover::before {
+    left: 100%;
+}
+
+.navigation ul li a .icon {
+    line-height: 85px;
+    font-size: 2.2em; /* زيادة حجم الأيقونات */
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.navigation ul li a .text {
+    position: absolute;
+    font-size: 0.85em;
+    opacity: 1;
+    transform: translateY(30px); /* تعديل المسافة */
+    transition: all 0.3s ease;
+    font-weight: 700;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+/* تأثير الإضاءة القوي عند المرور على أي عنصر */
+.navigation ul li a:hover .icon,
+.navigation ul li a:hover .text {
+    color: var(--accent);
+    text-shadow: 0 0 10px #fff,
+                 0 0 10px var(--accent),
+                 0 0 20px var(--primary);
+    transform: translateY(8px);
+}
+
+.navigation ul li a:hover {
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 20px var(--accent),
+                0 0 40px var(--primary),
+                inset 0 0 20px rgba(255,255,255,0.7);
+    transform: translateY(-8px) scale(1.1);
+}
+
+.navigation ul li.active a .text {
+    opacity: 1;
+    transform: translateY(15px);
+}
+
+.navigation ul li.active a {
+    background: rgba(41,253,83,0.2);
+    box-shadow: 0 0 20px rgba(41,253,83,0.6),
+                inset 0 0 15px rgba(255,255,255,0.5);
+}
+
+@media (max-width: 480px) {
+    .navigation {
+        top: 120px;
+        height: 70px;
+    }
+    
+    .navigation ul {
+        gap: 10px;
+    }
+    
+    .navigation ul li {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .digital-clock {
+        top: 70px;
+        font-size: 0.9rem;
+        padding: 8px 14px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .header {
+        margin-top: 60px;
+    }
+    
+    .main-sections {
+        margin-top: 180px;
+    }
+}
+
+/* تأثيرات إضافية للقوة */
+.power-glow {
+    animation: powerPulse 2s infinite alternate;
+}
+
+@keyframes powerPulse {
+    0% {
+        filter: brightness(1) saturate(1);
+    }
+    100% {
+        filter: brightness(1.15) saturate(1.2);
+    }
+}
+
+/* تأثير الاهتزاز الخفيف */
+.vibrate:hover {
+    animation: vibrate 0.3s linear;
+}
+
+@keyframes vibrate {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+/* قائمة التنقل للجوال */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1800;
+}
+
+.mobile-nav-toggle {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(41,253,83,0.8);
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.mobile-nav-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(41,253,83,1);
+}
+
+.mobile-nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: rgba(0,0,0,0.9);
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 10px;
+    min-width: 200px;
+    display: none;
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--primary);
+}
+
+.mobile-nav-menu a {
+    display: flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-bottom: 5px;
+}
+
+.mobile-nav-menu a:hover {
+    background: rgba(41,253,83,0.2);
+    transform: translateX(-5px);
+}
+
+.mobile-nav-menu a ion-icon {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.mobile-nav.active .mobile-nav-menu {
+    display: block;
+}
+
+/* إظهار قائمة الجوال فقط على الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .mobile-nav {
+        display: block;
+    }
+    
+    .navigation {
+        display: none;
+    }
+}
